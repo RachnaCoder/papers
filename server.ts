@@ -16,6 +16,8 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+
+
 const JWT_SECRET = process.env.JWT_SECRET || "paperstack-secret-key";
 const MONGODB_URI = process.env.MONGODB_URI;
 
@@ -93,6 +95,18 @@ const Paper = mongoose.model("Paper", paperSchema);
 
 const app = express();
 app.use(express.json());
+
+
+
+// Serve React frontend
+app.use(express.static(path.join(__dirname, 'dist')));
+
+// All unknown routes → React app
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'dist', 'index.html'));
+});
+
+
 
 // Ensure temp uploads directory exists
 const tempDir = path.join(__dirname, "temp");
